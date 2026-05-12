@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Guardian +AI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-logo">GUARDIAN +AI</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles"></div>
+
+    <!-- Page Transition -->
+    <div class="page-transition"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Guardian +AI</a>
+            <a href="login.html" class="neon-btn">Have Account?</a>
+        </div>
+    </header>
+
+    <!-- Register Form -->
+    <div class="container" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem;">
+        <div class="glass-card" style="max-width: 500px; width: 100%;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-user-shield" style="font-size: 4rem; color: var(--accent-cyan); margin-bottom: 1rem;"></i>
+                <h1 style="font-size: 2.5rem;">Create Account</h1>
+                <p style="color: var(--text-secondary);">Join Guardian +AI protection ecosystem</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <i class="fas fa-user form-icon"></i>
+                    <input type="text" id="regUsername" class="form-input" placeholder="Full Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <i class="fas fa-envelope form-icon"></i>
+                    <input type="email" id="regEmail" class="form-input" placeholder="Email Address" required>
+                </div>
+                
+                <div class="form-group">
+                    <i class="fas fa-lock form-icon"></i>
+                    <input type="password" id="regPassword" class="form-input" placeholder="Password (8+ chars)" required>
+                    <div class="password-strength" style="margin-top: 0.5rem; font-size: 0.8rem;"></div>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-notes-medical form-icon"></i>
+                    <select id="medicalCondition" class="form-input" required>
+                        <option value="">Medical Condition</option>
+                        <option value="None">No known conditions</option>
+                        <option value="Diabetes">Diabetes</option>
+                        <option value="Hypertension">Hypertension</option>
+                        <option value="Heart Disease">Heart Disease</option>
+                        <option value="Epilepsy">Epilepsy</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <i class="fas fa-phone form-icon"></i>
+                    <input type="tel" id="emergencyContact" class="form-input" placeholder="Emergency Contact Phone">
+                </div>
+
+                <button type="submit" class="neon-btn" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                Already have an account? <a href="login.html" style="color: var(--primary-neon);">Sign in here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <ul class="mobile-nav-list">
+            <li><a href="register.html" class="active"><i class="fas fa-user-plus"></i><span>Register</span></a></li>
+            <li><a href="login.html"><i class="fas fa-sign-in-alt"></i><span>Login</span></a></li>
+            <li><a href="index.html"><i class="fas fa-home"></i><span>Home</span></a></li>
+        </ul>
+    </nav>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        // Password strength indicator
+        document.addEventListener('DOMContentLoaded', () => {
+            const passwordInput = document.getElementById('regPassword');
+            const strengthIndicator = document.querySelector('.password-strength');
+
+            passwordInput.addEventListener('input', () => {
+                const strength = window.authManager ? window.authManager.checkPasswordStrength(passwordInput.value) : false;
+                strengthIndicator.textContent = strength ? '✓ Strong Password' : 'Weak password (8+ chars, uppercase, number)';
+                strengthIndicator.style.color = strength ? 'var(--success-green)' : 'var(--danger-red)';
+            });
+        });
+    </script>
+</body>
+</html>

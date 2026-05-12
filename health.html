@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health - Guardian +AI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen & Particles -->
+    <div id="loader">
+        <div class="loader-logo">GUARDIAN +AI</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+    <div id="particles"></div>
+    <div class="page-transition"></div>
+
+    <!-- Sidebar (same as dashboard) -->
+    <aside class="sidebar">
+        <div style="padding: 0 2rem 2rem;">
+            <div class="logo" style="font-size: 1.5rem; margin-bottom: 2rem;">Guardian +AI</div>
+        </div>
+        <ul class="sidebar-nav">
+
+            <li><a href="chat.html"><i class="fas fa-robot"></i> AI Chat</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="health.html" class="active"><i class="fas fa-heartbeat"></i> Health</a></li>
+            <li><a href="devices.html"><i class="fas fa-watch"></i> Devices</a></li>
+            <li><a href="emergency.html"><i class="fas fa-exclamation-triangle"></i> Emergency</a></li>
+            <li><a href="reminders.html"><i class="fas fa-pills"></i> Reminders</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+        <div style="padding: 2rem;">
+            <a href="#" onclick="window.authManager.logout()" class="neon-btn" style="width: 100%; background: rgba(255,255,255,0.1); color: white;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header style="margin-bottom: 2rem;">
+            <h1><i class="fas fa-heartbeat"></i> Health Monitor</h1>
+            <p style="color: var(--text-secondary);">Real-time health tracking and emergency detection</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Heart Rate Monitor -->
+            <div class="glass-card">
+                <h3>Live Heart Rate</h3>
+                <div class="heart-rate-monitor">
+                    <div class="heart-beat"></div>
+                </div>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <div style="font-size: 3rem; font-family: 'Orbitron'; font-weight: 900;" class="heart-rate-value">72</div>
+                    <div class="health-status normal" style="font-size: 1.2rem; font-weight: 600;">Normal</div>
+                </div>
+            </div>
+
+            <!-- Fall Detection -->
+            <div class="glass-card">
+                <h3>Fall Detection</h3>
+                <div id="fallIndicator" style="width: 100%; height: 100px; background: rgba(46, 213, 115, 0.2); border: 3px solid rgba(46, 213, 115, 0.5); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin: 1rem 0; font-size: 1.2rem; transition: all 0.3s ease;">
+                    <i class="fas fa-check-circle" style="color: var(--success-green);"></i> Monitoring Active
+                </div>
+                <p style="color: var(--text-secondary); text-align: center;">No falls detected</p>
+            </div>
+
+            <!-- Movement Tracker -->
+            <div class="glass-card">
+                <h3>Body Movement</h3>
+                <div style="height: 200px; position: relative;">
+                    <div style="position: absolute; bottom: 20%; left: 20%; width: 60px; height: 60px; background: var(--success-green); border-radius: 50%; animation: movementPulse 2s infinite; box-shadow: 0 0 20px var(--success-green);"></div>
+                </div>
+                <p style="text-align: center; margin-top: 1rem; color: var(--success-green);">Normal Activity Detected</p>
+            </div>
+
+            <!-- Medical Profile -->
+            <div class="glass-card">
+                <h3 id="medicalProfileTitle">Medical Profile</h3>
+                <div id="medicalProfile" style="margin-top: 1rem;">
+                    <p style="color: var(--text-secondary);">Loading profile...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <ul class="mobile-nav-list">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li><a href="health.html" class="active"><i class="fas fa-heartbeat"></i><span>Health</span></a></li>
+            <li><a href="emergency.html"><i class="fas fa-exclamation-triangle"></i><span>SOS</span></a></li>
+        </ul>
+    </nav>
+
+    <style>
+        @keyframes movementPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+        
+        #fallIndicator.detected {
+            background: rgba(255, 71, 87, 0.3) !important;
+            border-color: var(--danger-red) !important;
+            animation: emergencyFlash 0.5s infinite alternate !important;
+        }
+    </style>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/health.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat - Guardian +AI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-logo">GUARDIAN +AI</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Particles -->
+    <div id="particles"></div>
+    <div class="page-transition"></div>
+
+    <!-- Chat Interface -->
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="ai-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div>
+                <div style="font-weight: 700; font-size: 1.2rem;">Guardian AI</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);">Online • Protection Active</div>
+            </div>
+            <div style="margin-left: auto; display: flex; gap: 1rem;">
+                <i class="fas fa-volume-up" style="color: var(--success-green); font-size: 1.2rem;"></i>
+                <i class="fas fa-shield-alt" style="color: var(--success-green); font-size: 1.2rem;"></i>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-main">
+            <div class="chat-messages"></div>
+        </div>
+
+        <!-- Chat History -->
+        <div class="chat-history"></div>
+
+        <!-- Input -->
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ask Guardian AI anything about your safety..." autocomplete="off">
+                <div class="chat-buttons">
+                    <button id="micBtn" class="chat-btn btn-mic" title="Voice Input">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="sendBtn" class="chat-btn btn-send" title="Send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav" style="background: rgba(10,10,10,0.95);">
+        <ul class="mobile-nav-list">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li><a href="chat.html" class="active"><i class="fas fa-robot"></i><span>AI Chat</span></a></li>
+            <li><a href="health.html"><i class="fas fa-heartbeat"></i><span>Health</span></a></li>
+        </ul>
+    </nav>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/chat.js"></script>
+</body>
+</html>

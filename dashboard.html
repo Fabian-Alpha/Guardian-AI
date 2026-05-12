@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Guardian +AI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-logo">GUARDIAN +AI</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles"></div>
+
+    <!-- Page Transition -->
+    <div class="page-transition"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div style="padding: 0 2rem 2rem;">
+            <div class="logo" style="font-size: 1.5rem; margin-bottom: 2rem;">Guardian +AI</div>
+        </div>
+        <ul class="sidebar-nav">
+
+            <li><a href="chat.html"><i class="fas fa-robot"></i> AI Chat</a></li>
+            <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="health.html"><i class="fas fa-heartbeat"></i> Health</a></li>
+            <li><a href="devices.html"><i class="fas fa-watch"></i> Devices</a></li>
+            <li><a href="emergency.html"><i class="fas fa-exclamation-triangle"></i> Emergency</a></li>
+            <li><a href="reminders.html"><i class="fas fa-pills"></i> Reminders</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+        <div style="padding: 2rem;">
+            <a href="#" onclick="window.authManager.logout()" class="neon-btn" style="width: 100%; background: rgba(255,255,255,0.1); color: white;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header style="margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 style="margin: 0;"><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                    <p id="userWelcome" style="color: var(--text-secondary); margin: 0;">Loading...</p>
+                </div>
+                <div style="text-align: right;">
+                    <div class="current-time" style="font-family: 'Orbitron'; font-size: 1.5rem;"></div>
+                    <div class="current-date" style="color: var(--text-secondary); font-size: 0.9rem;"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Grid -->
+
+<div class="glass-card">
+    <h3>AI Assistant</h3>
+    <div style="text-align: center; margin-top: 1rem;">
+        <a href="chat.html" class="neon-btn" style="width: 100%;">
+            <i class="fas fa-robot"></i> Talk to Guardian AI
+        </a>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 1rem;">
+            Get personalized safety advice
+        </p>
+    </div>
+</div>
+        <div class="dashboard-grid">
+            <!-- Protection Score -->
+            <div class="glass-card status-card">
+                <div class="status-indicator status-online"></div>
+                <h3>Daily Protection Score</h3>
+                <div style="font-size: 4rem; font-family: 'Orbitron'; font-weight: 900; margin: 1rem 0;">
+                    <span id="protectionScore">0</span>%
+                </div>
+                <p style="color: var(--success-green);">Excellent protection today</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="glass-card">
+                <h3>Today's Stats</h3>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                    <div><span class="steps-count" style="font-size: 1.5rem; font-weight: 700;">0</span><br>Steps</div>
+                    <div><span class="calories-count" style="font-size: 1.5rem; font-weight: 700;">0</span><br>Calories</div>
+                    <div><span class="alerts-count" style="font-size: 1.5rem; font-weight: 700; color: var(--danger-red);">0</span><br>Alerts</div>
+                    <div><span style="font-size: 1.5rem; font-weight: 700; color: var(--success-green);">2h 45m</span><br>Protected</div>
+                </div>
+            </div>
+
+            <!-- AI Assistant -->
+            <div class="glass-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3>AI Assistant</h3>
+                    <button id="aiAssistantToggle" class="neon-btn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-comments"></i>
+                    </button>
+                </div>
+                <div id="aiAssistantPanel" style="display: none; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                    <div style="font-style: italic; color: var(--accent-cyan); margin-bottom: 0.5rem;">"Your safety is my priority. All systems operational."</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Last update: 30 seconds ago</div>
+                </div>
+            </div>
+
+            <!-- Emergency Button -->
+            <div class="glass-card" style="text-align: center;">
+                <button class="sos-button neon-btn danger" onclick="window.location.href='emergency.html'" style="margin: 1rem auto;">
+                    <i class="fas fa-exclamation-triangle"></i><br>SOS
+                </button>
+                <p style="color: var(--danger-red); font-weight: 600;">Emergency Access</p>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="glass-card" style="margin-top: 2rem;">
+            <h3>Recent Activity</h3>
+            <div style="margin-top: 1.5rem;">
+                <div style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <div class="status-indicator status-online" style="margin-right: 1rem;"></div>
+                    <div>
+                        <div style="font-weight: 600;">Heart rate normal</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">2 minutes ago</div>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <div class="status-indicator status-online" style="margin-right: 1rem;"></div>
+                    <div>
+                        <div style="font-weight: 600;">Safe zone confirmed</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">5 minutes ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Toggle (Mobile) -->
+    <button id="sidebarToggle" class="neon-btn" style="position: fixed; top: 1rem; left: 1rem; z-index: 1001; padding: 0.8rem; display: none;">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <ul class="mobile-nav-list">
+            <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li><a href="health.html"><i class="fas fa-heartbeat"></i><span>Health</span></a></li>
+            <li><a href="emergency.html"><i class="fas fa-exclamation-triangle"></i><span>SOS</span></a></li>
+        </ul>
+    </nav>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

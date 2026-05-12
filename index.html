@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian +AI - Stay aware. Stay alive.</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-logo">GUARDIAN +AI</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Particles Background -->
+    <div id="particles"></div>
+
+    <!-- Page Transition -->
+    <div class="page-transition"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">Guardian +AI</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#stats">Stats</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="login.html" class="neon-btn">Login</a></li>
+                <li><a href="register.html" class="neon-btn">Get Started</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Guardian +AI</h1>
+                <p class="hero-subtitle">
+                    Stay aware. Stay alive. The world's first intelligent protection ecosystem 
+                    combining smart headphones, smartwatch, and AI-powered real-time safety.
+                </p>
+                <div class="hero-cta">
+                    <a href="register.html" class="neon-btn">Start Protection</a>
+                    <a href="#features" class="neon-btn" style="background: rgba(255,255,255,0.1); color: white;">Learn More</a>
+                </div>
+            </div>
+            <div class="floating-devices">
+                <img src="https://via.placeholder.com/300x400/0a1a2e/00d4ff?text=Smartwatch" 
+                     alt="Guardian Smartwatch" class="device-mockup device-watch">
+                <img src="https://via.placeholder.com/400x300/0a1a2e/7c3aed?text=Headphones" 
+                     alt="Guardian Headphones" class="device-mockup device-headphones">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container">
+        <h2 style="text-align: center; margin: 5rem 0 3rem;">Intelligent Protection Features</h2>
+        <div class="features-grid">
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-volume-up"></i>
+                </div>
+                <h3>Sound Detection</h3>
+                <p>AI analyzes ambient sounds to detect potential threats like shouting, breaking glass, or unusual noises in real-time.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Health Monitoring</h3>
+                <p>Continuous heart rate, fall detection, and health anomaly detection with instant emergency alerts.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Proximity Alerts</h3>
+                <p>Detects unsafe proximity situations and provides haptic feedback through your devices.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <h3>Medication Reminders</h3>
+                <p>Smart scheduling with haptic and audio reminders for critical medication times.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Emergency Contacts</h3>
+                <p>One-tap SOS sends your location and situation to trusted contacts instantly.</p>
+            </div>
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Independent Watch Mode</h3>
+                <p>Full protection even without phone connection. Standalone safety features.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="container">
+        <h2 style="text-align: center; margin: 5rem 0 3rem;">Protection That Works</h2>
+        <div class="stats-grid">
+            <div class="glass-card stat-card">
+                <span class="stat-number" data-target="99.8">0</span>
+                <h4>Detection Accuracy</h4>
+            </div>
+            <div class="glass-card stat-card">
+                <span class="stat-number" data-target="0.2">0</span>
+                <h4>sec Response Time</h4>
+            </div>
+            <div class="glass-card stat-card">
+                <span class="stat-number" data-target="500000">0</span>
+                <h4>Active Users</h4>
+            </div>
+            <div class="glass-card stat-card">
+                <span class="stat-number" data-target="247">24</span>
+                <h4>7 Protection</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="text-align: center; padding: 5rem 0; background: rgba(0,0,0,0.3);">
+        <div class="container">
+            <h2>"Technology should protect us, not distract us."</h2>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); margin: 1rem 0 3rem;">
+                You are never alone in an emergency. Guardian +AI can save lives.
+            </p>
+            <a href="register.html" class="neon-btn" style="font-size: 1.3rem; padding: 1.2rem 3rem;">Start Your Protection Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 3rem 0; border-top: 1px solid rgba(255,255,255,0.1);">
+        <div class="container">
+            <div style="text-align: center;">
+                <div class="logo" style="font-size: 2rem; margin-bottom: 1rem;">Guardian +AI</div>
+                <p style="color: var(--text-secondary);">Stay aware. Stay alive. © 2024 Guardian +AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <ul class="mobile-nav-list">
+            <li><a href="login.html"><i class="fas fa-sign-in-alt"></i><span>Login</span></a></li>
+            <li><a href="register.html" class="active"><i class="fas fa-user-plus"></i><span>Register</span></a></li>
+        </ul>
+    </nav>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

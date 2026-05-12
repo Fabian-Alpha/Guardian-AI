@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminders - Guardian +AI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen & Particles -->
+    <div id="loader">
+        <div class="loader-logo">GUARDIAN +AI</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+    <div id="particles"></div>
+    <div class="page-transition"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div style="padding: 0 2rem 2rem;">
+            <div class="logo" style="font-size: 1.5rem; margin-bottom: 2rem;">Guardian +AI</div>
+        </div>
+        <ul class="sidebar-nav">
+ <li><a href="chat.html"><i class="fas fa-robot"></i> AI Chat</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="health.html"><i class="fas fa-heartbeat"></i> Health</a></li>
+            <li><a href="devices.html"><i class="fas fa-watch"></i> Devices</a></li>
+            <li><a href="emergency.html"><i class="fas fa-exclamation-triangle"></i> Emergency</a></li>
+            <li><a href="reminders.html" class="active"><i class="fas fa-pills"></i> Reminders</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+        <div style="padding: 2rem;">
+            <a href="#" onclick="window.authManager.logout()" class="neon-btn" style="width: 100%; background: rgba(255,255,255,0.1); color: white;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header style="margin-bottom: 2rem;">
+            <h1><i class="fas fa-pills"></i> Medication Reminders</h1>
+            <p style="color: var(--text-secondary);">Smart scheduling with haptic notifications</p>
+        </header>
+
+        <!-- Add Reminder Form -->
+        <div class="glass-card" style="margin-bottom: 2rem;">
+            <h3>Add New Reminder</h3>
+            <form id="reminderForm" style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; margin-top: 1.5rem; align-items: end;">
+                <div class="form-group">
+                    <input type="text" id="reminderName" class="form-input" placeholder="Medication name" required>
+                </div>
+                <div class="form-group">
+                    <input type="time" id="reminderTime" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="neon-btn"><i class="fas fa-plus"></i></button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Reminders List -->
+        <div class="glass-card">
+            <h3>Upcoming Reminders</h3>
+            <div id="remindersList" style="margin-top: 1.5rem;">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <ul class="mobile-nav-list">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li><a href="reminders.html" class="active"><i class="fas fa-pills"></i><span>Reminders</span></a></li>
+            <li><a href="health.html"><i class="fas fa-heartbeat"></i><span>Health</span></a></li>
+        </ul>
+    </nav>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        class ReminderManager {
+            constructor() {
+                this.reminders = JSON.parse(localStorage.getItem('guardian_reminders') || '[]');
+                this.init();
+            }
+
+            init() {
+                this.renderReminders();
+                this.initForm();
+                this.simulateNotifications();
+            }
+
+            initForm() {
+                document.getElementById('reminderForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('reminderName').value;
+                    const time = document.getElementById('reminderTime').value;
+                    
+                    this.addReminder({ name, time, id: Date.now() });
+                    this.renderReminders();
+                    
+                    // Clear form
+                    e.target.reset();
+                    
+                    window.guardianAI.showNotification('Reminder Added', `${name} scheduled for ${time}`, 'success');
+                });
+            }
+
+            addReminder(reminder) {
+                this.reminders.unshift(reminder);
+                localStorage.setItem('guardian_reminders', JSON.stringify(this.reminders));
+            }
+
+            deleteReminder(id) {
+                this.reminders = this.reminders.filter(r => r.id !== id);
+                localStorage.setItem('guardian_reminders', JSON.stringify(this.reminders));
+                this.renderReminders();
+            }
+
+            renderReminders() {
+                const container = document.getElementById('remindersList');
+                if (this.reminders.length === 0) {
+                    container.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">No reminders scheduled</p>';
+                    return;
+                }
+
+                container.innerHTML = this.reminders.map(reminder => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <div>
+                            <div style="font-weight: 600;">${reminder.name}</div>
+                            <div style="font-size: 0.9rem; color: var(--primary-neon);">${reminder.time}</div>
+                        </div>
+                        <button onclick="window.reminderManager.deleteReminder(${reminder.id})" style="background: rgba(255,71,87,0.2); border: 1px solid var(--danger-red); color: var(--danger-red); padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            simulateNotifications() {
+                setInterval(() => {
+                    const now = new Date();
+                    const currentTime = now.toTimeString().slice(0,5);
+                    
+                    this.reminders.forEach(reminder => {
+                        if (reminder.time === currentTime) {
+                            window.guardianAI.showNotification(
+                                '⏰ MEDICATION TIME',
+                                `${reminder.name} - Take now!`,
+                                'warning'
+                            );
+                        }
+                    });
+                }, 1000);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.reminderManager = new ReminderManager();
+        });
+    </script>
+</body>
+</html>

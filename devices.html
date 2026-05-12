@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devices - Guardian +AI</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Screen & Particles -->
+    <div id="loader">
+        <div class="loader-logo">GUARDIAN +AI</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+    </div>
+    <div id="particles"></div>
+    <div class="page-transition"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <!-- Same sidebar structure as dashboard -->
+        <div style="padding: 0 2rem 2rem;">
+            <div class="logo" style="font-size: 1.5rem; margin-bottom: 2rem;">Guardian +AI</div>
+        </div>
+        <ul class="sidebar-nav">
+ <li><a href="chat.html"><i class="fas fa-robot"></i> AI Chat</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="health.html"><i class="fas fa-heartbeat"></i> Health</a></li>
+            <li><a href="devices.html" class="active"><i class="fas fa-watch"></i> Devices</a></li>
+            <li><a href="emergency.html"><i class="fas fa-exclamation-triangle"></i> Emergency</a></li>
+            <li><a href="reminders.html"><i class="fas fa-pills"></i> Reminders</a></li>
+            <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+        <div style="padding: 2rem;">
+            <a href="#" onclick="window.authManager.logout()" class="neon-btn" style="width: 100%; background: rgba(255,255,255,0.1); color: white;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header style="margin-bottom: 2rem;">
+            <h1><i class="fas fa-mobile-alt"></i> Connected Devices</h1>
+            <p style="color: var(--text-secondary);">Manage your Guardian ecosystem</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Smartwatch -->
+            <div class="glass-card status-card">
+                <div class="status-indicator status-online"></div>
+                <div style="text-align: center;">
+                    <i class="fas fa-watch" style="font-size: 4rem; color: var(--primary-neon); margin-bottom: 1rem;"></i>
+                    <h3>Guardian Smartwatch</h3>
+                    <div style="font-size: 2.5rem; font-weight: 900; margin: 1rem 0;" class="battery-level">87%</div>
+                    <div style="background: rgba(255,255,255,0.2); height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; background: linear-gradient(90deg, var(--success-green), #2ed573); width: 87%; transition: width 0.3s ease;"></div>
+                    </div>
+                    <button class="neon-btn" style="margin-top: 1rem; width: 100%;">Reconnect</button>
+                </div>
+            </div>
+
+            <!-- Headphones -->
+            <div class="glass-card status-card">
+                <div class="status-indicator status-online"></div>
+                <div style="text-align: center;">
+                    <i class="fas fa-headphones" style="font-size: 4rem; color: var(--secondary-neon); margin-bottom: 1rem;"></i>
+                    <h3>Guardian Headphones</h3>
+                    <div style="font-size: 2.5rem; font-weight: 900; margin: 1rem 0;" class="battery-level">92%</div>
+                    <div style="background: rgba(255,255,255,0.2); height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="height: 100%; background: linear-gradient(90deg, var(--success-green), #2ed573); width: 92%; transition: width 0.3s ease;"></div>
+                    </div>
+                    <button class="neon-btn" style="margin-top: 1rem; width: 100%;">Reconnect</button>
+                </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="glass-card status-card">
+                <div class="status-indicator status-online"></div>
+                <div style="text-align: center;">
+                    <i class="fas fa-mobile-alt" style="font-size: 4rem; color: var(--accent-cyan); margin-bottom: 1rem;"></i>
+                    <h3>Guardian App</h3>
+                    <div style="font-size: 2.5rem; font-weight: 900; margin: 1rem 0; color: var(--success-green);">Active</div>
+                    <p style="color: var(--text-secondary);">Version 2.1.3</p>
+                </div>
+            </div>
+
+            <!-- Independent Mode -->
+            <div class="glass-card">
+                <h3>Independent Watch Mode</h3>
+                <div style="text-align: center; margin: 2rem 0;">
+                    <i class="fas fa-shield-alt" style="font-size: 4rem; color: var(--success-green);"></i>
+                    <div style="font-size: 1.5rem; font-weight: 700; margin: 1rem 0; color: var(--success-green);">ACTIVE</div>
+                    <p style="color: var(--text-secondary);">Full protection without phone connection</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-nav">
+        <ul class="mobile-nav-list">
+            <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a></li>
+            <li><a href="devices.html" class="active"><i class="fas fa-watch"></i><span>Devices</span></a></li>
+            <li><a href="health.html"><i class="fas fa-heartbeat"></i><span>Health</span></a></li>
+        </ul>
+    </nav>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script>
+        // Simulate battery updates
+        setInterval(() => {
+            document.querySelectorAll('.battery-level').forEach(el => {
+                let level = parseInt(el.textContent);
+                level = Math.max(10, Math.min(100, level + (Math.random() - 0.5) * 2));
+                el.textContent = Math.round(level) + '%';
+                el.parentNode.querySelector('div[style*="width"]').style.width = level + '%';
+            });
+        }, 5000);
+    </script>
+</body>
+</html>
